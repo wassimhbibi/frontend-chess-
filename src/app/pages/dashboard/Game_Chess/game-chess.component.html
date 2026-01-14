@@ -1,0 +1,26 @@
+<!-- Header-->
+<app-header id="top"></app-header>
+
+<!-- Hero-->
+<section class="container pt-5 my-5 pb-lg-4">
+<div class="chess-container">
+  <div class="board">
+    <div class="row" *ngFor="let row of board; let i = index">
+      <div
+        class="square"
+        *ngFor="let square of row; let j = index"
+        [class.dark]="(i + j) % 2 === 1"
+        [class.selected]="isSelected(i, j)"
+        (click)="onSquareClick(i, j)"
+      >
+        <span class="piece">{{ square }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+
+<!-- Footer-->
+<app-footer></app-footer>

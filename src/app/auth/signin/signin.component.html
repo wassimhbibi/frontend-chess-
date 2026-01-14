@@ -1,0 +1,83 @@
+<main class="page-wrapper">
+  <!-- Page content-->
+  <div class="min-vh-100 d-flex align-items-center py-5 justify-content-center">
+    <div class="container-fluid">
+      <div class="card card-body mx-auto shadow-sm" style="max-width: 940px;">
+        <a class="position-absolute top-0 end-0 nav-link fs-sm py-1 px-2 mt-3 me-3" routerLink="">
+          <i class="fi-arrow-long-left fs-base me-2"></i>Go back
+        </a>
+
+        <div class="row mx-0 align-items-center">
+          <!-- Left column: Welcome + photo -->
+          <div class="col-md-6 border-end-md p-4 text-center">
+            <h2 class="h3 mb-4 text-primary fw-bold">
+             Welcome to Multiplayer Chess Game
+            </h2>
+            <img class="d-block mx-auto mb-4" src="assets/img/signin-modal/signin.svg" width="344" alt="Chess illustration">
+            <div class="mt-4">
+              Don’t have an account? <a routerLink="/auth/signup">Sign up here</a>
+            </div>
+          </div>
+
+   
+          <div class="col-md-6 p-4">
+        
+
+
+            <form class="needs-validation" novalidate (ngSubmit)="validSubmit()" [formGroup]="validationform">
+<!-- Email -->
+<div class="mb-4">
+  <label class="form-label mb-2" for="signin-email">Email</label>
+  <input class="form-control"
+         type="email"
+         id="signin-email"
+         placeholder="Enter your email"
+         formControlName="email"
+         [ngClass]="{'is-invalid': validationform.get('email')?.touched && validationform.get('email')?.invalid}">
+  <!-- Error messages -->
+  <div *ngIf="validationform.get('email')?.touched && validationform.get('email')?.errors" class="invalid-feedback">
+    <div *ngIf="validationform.get('email')?.errors?.['required']">Email is required.</div>
+    <div *ngIf="validationform.get('email')?.errors?.['email']">Please enter a valid email address.</div>
+  </div>
+</div>
+
+<!-- Password -->
+<div class="mb-4">
+
+
+  <!-- Input + eye toggle -->
+  <div class="password-toggle">
+    <input class="form-control"
+           [type]="fieldTextType ? 'text' : 'password'"
+           id="signin-password"
+           placeholder="Enter password"
+           formControlName="password"
+           [ngClass]="{'is-invalid': validationform.get('password')?.touched && validationform.get('password')?.invalid}">
+    <label class="password-toggle-btn" aria-label="Show/hide password">
+      <input class="password-toggle-check" type="checkbox">
+      <span class="password-toggle-indicator"
+            [ngClass]="{'mdi-eye-off-outline': !fieldTextType, 'mdi-eye-outline': fieldTextType}"
+            (click)="toggleFieldTextType()"></span>
+    </label>
+  </div>
+
+  <!-- Error messages OUTSIDE the toggle -->
+  <div *ngIf="validationform.get('password')?.touched && validationform.get('password')?.errors" class="invalid-feedback d-block">
+    <div *ngIf="validationform.get('password')?.errors?.['required']">
+      Password is required.
+    </div>
+    <div *ngIf="validationform.get('password')?.errors?.['pattern']">
+      Password must be at least 8 characters, include a number and a special character.
+    </div>
+  </div>
+</div>
+
+  <button class="btn btn-primary btn-lg w-100" type="submit">Sign in</button>
+</form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

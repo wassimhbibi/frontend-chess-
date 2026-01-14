@@ -1,0 +1,170 @@
+<!-- Navbar-->
+<header class="navbar navbar-expand-lg navbar-light bg-light fixed-top" data-scroll-header (window:scroll)="windowScroll()">
+  <div class="container"><a class="navbar-brand me-3 me-xl-4" routerLink=""><img class="d-block" src="assets/img/strategy.png" width="80" alt="Finder"></a>
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" (click)="toggleMobileMenu()">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+<!-- Notification button -->
+<a class="btn btn-sm text-primary position-relative d-none d-lg-block order-lg-3" href="javascript:void(0);" (click)="toggleNotifications()">
+  <i class="fi-bell fs-5"></i>
+  <span *ngIf="invitations.length > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+    {{ invitations.length }}
+  </span>
+</a>
+
+<!-- Notifications dropdown -->
+<div *ngIf="showNotifications" class="notification-dropdown position-absolute bg-white shadow-lg rounded p-3" style="right:10px; top:60px; width:280px; z-index:1050;">
+  <h6 class="fw-bold mb-2">Invitations</h6>
+
+  <!-- No invitations -->
+  <div *ngIf="invitations.length === 0" class="text-center text-muted py-3">
+    No new invitations
+  </div>
+
+  <!-- Invitations list -->
+  <div *ngIf="invitations.length > 0" class="d-flex flex-column gap-2">
+    <div *ngFor="let inv of invitations" class="p-2 border rounded d-flex flex-column bg-light">
+      <span class="mb-2"><strong>{{ inv.sender }}</strong> invited you</span>
+      <div class="d-flex justify-content-end gap-2">
+        <button class="btn btn-success btn-sm" (click)="acceptInvite(inv)">Accept</button>
+        <button class="btn btn-outline-danger btn-sm" (click)="refuseInvite(inv)">Refuse</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Navbar brand/logo -->
+
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" (click)="toggleMobileMenu()"><span class="navbar-toggler-icon"></span></button><a class="btn btn-primary btn-sm ms-2 order-lg-3" href="javascript:void(0);" (click)="logout()">
+  <i class="bi bi-box-arrow-right me-2"></i> <!-- Bootstrap Logout Icon -->
+  <span class="d-none d-sm-inline">Logout</span>
+</a>
+    <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+      <ul class="navbar-nav navbar-nav-scroll" style="max-height: 35rem;">
+        <!-- Demos switcher-->
+       
+    @for(item of menuItems; track $index){
+          <li class="nav-item"> @if(item.subItems){
+              <a class="nav-link dropdown-toggle" (click)="onMenuClick($event)" 
+              href="javascript: void(0);" id="topnav-components" role="button">
+                {{item.label }}
+              </a>
+
+              <ul class="dropdown-menu" aria-labelledby="topnav-dashboard">
+                 </ul>
+              
+            } @else {
+              <a class="nav-link" [routerLink]="item.link" routerLinkActive="active">
+                {{ item.label }}
+              </a>
+            }
+          </li>
+        }
+      </ul>
+
+    </div>
+  </div>
+</header>
+<!-- Page content-->
+
+<!-- Toggle Modal  -->
+<!-- Sign In Modal-->
+<ng-template #toggleFirstModal let-modal>
+  <div class="modal-body px-0 py-2 py-sm-0">
+    <button class="btn-close position-absolute top-0 end-0 mt-3 me-3" type="button" data-bs-dismiss="modal" (click)="modal.dismiss('Cross click')"></button>
+    <div class="row mx-0 align-items-center">
+      <div class="col-md-6 border-end-md p-4 p-sm-5">
+        <h2 class="h3 mb-4 mb-sm-5">Hey there!<br>Welcome back.</h2><img class="d-block mx-auto" src="assets/img/signin-modal/signin.svg" width="344" alt="Illustartion">
+        <div class="mt-4 mt-sm-5">Don't have an account? <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-dismiss="modal" (click)="secondModal(toggleSecondModal)" (click)="modal.close('Close click')">Sign up here</a></div>
+      </div>
+      <div class="col-md-6 px-4 pt-2 pb-4 px-sm-5 pb-sm-5 pt-md-5"><a class="btn btn-outline-info w-100 mb-3" href="javascript:void(0);"><i class="fi-google fs-lg me-1"></i>Sign in with Google</a><a class="btn btn-outline-info w-100 mb-3" href="javascript:void(0);"><i class="fi-facebook fs-lg me-1"></i>Sign in with Facebook</a>
+        <div class="d-flex align-items-center py-3 mb-3">
+          <hr class="w-100">
+          <div class="px-3">Or</div>
+          <hr class="w-100">
+        </div>
+        <form class="needs-validation" novalidate (ngSubmit)="validSubmit()" [formGroup]="validationform">
+          <div class="mb-4">
+            <label class="form-label mb-2" for="signin-email">Email address</label>
+            <input class="form-control" type="email" id="signin-email" placeholder="Enter your email" required [ngClass]="{'is-invalid': submit && form['email'].errors}">
+          </div>
+          <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <label class="form-label mb-0" for="signin-password">Password</label><a class="fs-sm" href="javascript:void(0);">Forgot password?</a>
+            </div>
+            <div class="password-toggle">
+              <input class="form-control" [type]="loginPassfield ? 'text' : 'password'" id="signin-password" placeholder="Enter password" required [ngClass]="{'is-invalid': submit && form['password'].errors}">
+              <label class="password-toggle-btn" aria-label="Show/hide password">
+                <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator" [ngClass]="{'mdi-eye-off-outline': !loginPassfield, 'mdi-eye-outline': loginPassfield
+                }" (click)="toggleLoginPassField()"></span>
+              </label>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg w-100" type="submit">Sign in</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Sign Up Modal-->
+<ng-template #toggleSecondModal let-modal>
+  <div class="modal-body px-0 py-2 py-sm-0">
+    <button class="btn-close position-absolute top-0 end-0 mt-3 me-3" type="button" data-bs-dismiss="modal" (click)="modal.dismiss('Cross click')"></button>
+    <div class="row mx-0 align-items-center">
+      <div class="col-md-6 border-end-md p-4 p-sm-5">
+        <h2 class="h3 mb-4 mb-sm-5">Join Finder.<br>Get premium benefits:</h2>
+        <ul class="list-unstyled mb-4 mb-sm-5">
+          <li class="d-flex mb-2"><i class="fi-check-circle text-primary mt-1 me-2"></i><span>Add and promote your listings</span></li>
+          <li class="d-flex mb-2"><i class="fi-check-circle text-primary mt-1 me-2"></i><span>Easily manage your wishlist</span></li>
+          <li class="d-flex mb-0"><i class="fi-check-circle text-primary mt-1 me-2"></i><span>Leave reviews</span></li>
+        </ul><img class="d-block mx-auto" src="assets/img/signin-modal/signup.svg" width="344" alt="Illustartion">
+        <div class="mt-sm-4 pt-md-3">Already have an account? <a href="javascript:void(0);" (click)="toggleModal(toggleFirstModal)" (click)="modal.close('Close click')" data-bs-toggle="modal" data-bs-dismiss="modal">Sign in</a></div>
+      </div>
+      <div class="col-md-6 px-4 pt-2 pb-4 px-sm-5 pb-sm-5 pt-md-5"><a class="btn btn-outline-info w-100 mb-3" href="javascript:void(0);"><i class="fi-google fs-lg me-1"></i>Sign in with Google</a><a class="btn btn-outline-info w-100 mb-3" href="javascript:void(0);"><i class="fi-facebook fs-lg me-1"></i>Sign in with Facebook</a>
+        <div class="d-flex align-items-center py-3 mb-3">
+          <hr class="w-100">
+          <div class="px-3">Or</div>
+          <hr class="w-100">
+        </div>
+        <form class="needs-validation" novalidate (ngSubmit)="formSubmit()" [formGroup]="signUpform">
+          <div class="mb-4">
+            <label class="form-label" for="signup-name">Full name</label>
+            <input class="form-control" type="text" id="signup-name" placeholder="Enter your full name" required [ngClass]="{'is-invalid': formsubmit && formData['name'].errors}">
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="signup-email">Email address</label>
+            <input class="form-control" type="email" id="signup-email" placeholder="Enter your email" required [ngClass]="{'is-invalid': formsubmit && formData['email'].errors}">
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="signup-password">Password <span class='fs-sm text-muted'>min. 8 char</span></label>
+            <div class="password-toggle">
+              <input class="form-control" [type]="signupPassfield ? 'text' : 'password'" id="signup-password" minlength="8" required [ngClass]="{'is-invalid': formsubmit && formData['password'].errors}">
+              <label class="password-toggle-btn" aria-label="Show/hide password">
+                <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator" [ngClass]="{'mdi-eye-off-outline': !signupPassfield, 'mdi-eye-outline': signupPassfield
+                }" (click)="toggleSignUpPassField()"></span>
+              </label>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="signup-password-confirm">Confirm password</label>
+            <div class="password-toggle">
+              <input class="form-control" [type]="signupCPassfield ? 'text' : 'password'" id="signup-password-confirm" minlength="8" required>
+              <label class="password-toggle-btn" aria-label="Show/hide password">
+                <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator" [ngClass]="{'mdi-eye-off-outline': !signupCPassfield, 'mdi-eye-outline': signupCPassfield
+                }" (click)="toggleSignUpCPassField()"></span>
+              </label>
+            </div>
+          </div>
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="agree-to-terms" required>
+            <label class="form-check-label" for="agree-to-terms">By joining, I agree to the <a href='#'>Terms of use</a> and <a href='#'>Privacy policy</a></label>
+          </div>
+          <button class="btn btn-primary btn-lg w-100" type="submit">Sign up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</ng-template>

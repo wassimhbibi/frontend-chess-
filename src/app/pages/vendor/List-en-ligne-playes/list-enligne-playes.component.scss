@@ -1,0 +1,76 @@
+/* Make the container take full viewport height and center content */
+.container.d-flex {
+  min-height: calc(100vh - 100px); /* subtract header/footer if needed */
+  flex-direction: column;
+  justify-content: center; /* vertical centering */
+}
+
+/* Card styling */
+.online-users-card {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Card Header */
+.online-users-card .card-header {
+  background: linear-gradient(135deg, #0d6efd, #4dabf7);
+  color: white;
+  padding: 1rem 1.25rem;
+  font-size: 1.1rem;
+  border-bottom: none;
+}
+
+/* User Row */
+.user-row {
+  padding: 1rem 1.25rem;
+  transition: background 0.3s ease;
+}
+
+.user-row:hover {
+  background-color: #f8f9fa;
+}
+
+/* Avatar */
+.avatar {
+  width: 42px;
+  height: 42px;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Status Dot */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #28a745;
+  border-radius: 50%;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  min-height: 150px;
+  text-align: center;
+  color: #6c757d;
+}
+
+/* Footer spacing */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-wrapper > app-footer {
+  margin-top: auto; /* pushes footer to bottom */
+}
